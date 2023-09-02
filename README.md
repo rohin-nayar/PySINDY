@@ -6,5 +6,5 @@ Undergraduate Research Opporutnity Project at Imperial College London using the 
 
 ### Rohin Nayar, Supervisor Dr Aaron Knoll Imperial College London Plasma Propulsion Laboratory (2023)  
 
-The research focus was to investigate and explore the use of SINDY for modelling turbulent plasma dynamics using PIC simulation data.
+The focus for this research project is to investigate and explore the use of machine learning methods, application of PySINDY to model turbulent plasma dynamics using PIC simualation data.
 
