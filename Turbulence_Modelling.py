@@ -1,6 +1,14 @@
-# Data-Driven Machine Learning Method using SINDY algorithm for highly
-# nonlinear plasma dynamic simulations
-#---------------------------------------------------------------------------------
+#!/usr/bin/env python3
+"""Turbulece_Modelling.py: Turbulen Plasma Physics modelling using pySINDY modelling"""
+
+__author__ = "Rohin Nayar"
+__copyright__ = "UROP Imperial Plasma Physics Laboratory"
+__credits__ = ["Rohin Nayar", "Aaron Knoll"]
+__version__ = "0.1.0"
+__license__ = "MIT"
+__email__ = "rohin.nayar@imperial.ac.uk"
+__status__ = "Prototype"
+
 import matplotlib.pyplot as plt
 import numpy as np
 from sklearn.preprocessing import StandardScaler
