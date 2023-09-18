@@ -49,15 +49,13 @@ PlasmaPotential_dot = ps.FiniteDifference()._differentiate(PlasmaPotential, SimT
 # this is not reflective of the entire simulation and so
 # data from across the boundaries should be used instead 
 i = 1
-X = np.column_stack((Ce_norm[:,i], Ci_norm[:,i], Cn_norm[:,i], 
-              N_rho_norm[:,i], E_rho_norm[:,i], P_norm[:,i], 
-              U_ex_norm[:,i], U_ey_norm[:,i], U_ez_norm[:,i], 
-              Ui_x_norm[:,i]))
+X = np.column_stack((ElectronAvgSpeed[:,i], ElectronNumDensity[:,i], ElectronVelX[:,i], 
+              ElectronVelY[:,i], ElectronVelZ[:,i], IonAvgSpeed[:,i], 
+              NeuAvgSpeed[:,i], NeuNumDensity[:,i], PlasmaPotential[:,i]))
 
-X_dot = np.column_stack((Ce_dot[:,i], Ci_dot[:,i], Cn_dot[:,i], 
-                  N_rho_dot[:,i], E_rho_dot[:,i], P[:,i], 
-                  U_ex_dot[:,i], U_ey_dot[:,i], U_ez_dot[:,i], 
-                  Ui_x_dot[:,i]))
+X_dot = np.column_stack((ElectronAvgSpeed_dot[:,i], ElectronNumDensity_dot[:,i], ElectronVelX_dot[:,i], 
+              ElectronVelY_dot[:,i], ElectronVelZ_dot[:,i], IonAvgSpeed_dot[:,i], 
+              NeuAvgSpeed-X_dot[:,i], NeuNumDensity_dot[:,i], PlasmaPotential_dot[:,i]))
 
 no_cells = [len(Ce[0]), len(Ci[0]), len(Cn[0]), len(N_rho[0]), len(E_rho[0]), len(P_dot[0]), len(U_ex[0]), len(U_ey[0]), len(U_ez[0]), len(Ui_x[0])]
 print(no_cells)

@@ -5,6 +5,7 @@ try:
     scaler = StandardScaler()
 
     magneticFieldXRaw = np.loadtxt("Data/Bx.txt")
+    simulationTime = magneticFieldXRaw[:, 0]
     magneticFieldXRaw = magneticFieldXRaw[:, 1:]
     magneticFieldX = scaler.fit_transform(magneticFieldXRaw)
 
