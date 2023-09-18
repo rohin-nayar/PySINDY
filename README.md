@@ -1,4 +1,4 @@
-# PySINDY
+# UROP 2023
 
 ## Data-driven Machine Learning methods for modelling highly nonlinear plasma physics
 
