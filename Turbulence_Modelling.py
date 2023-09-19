@@ -42,12 +42,6 @@ NeuNumDensity_dot = ps.FiniteDifference()._differentiate(NeuNumDensity, SimTime=
 PlasmaPotential_dot = ps.FiniteDifference()._differentiate(PlasmaPotential, SimTime=dt)
 
 # SAMPLED DATA MATRICES
-# Plan is to iterate through the columns (PIC cells) to run pySINDY
-# For first iteration and working code the first column is selected
-
-# At the moment only one PIC cell data is being used,
-# this is not reflective of the entire simulation and so
-# data from across the boundaries should be used instead 
 i = 1
 X = np.column_stack((ElectronAvgSpeed[:,i], ElectronNumDensity[:,i], ElectronVelX[:,i], 
               ElectronVelY[:,i], ElectronVelZ[:,i], IonAvgSpeed[:,i], 
@@ -55,17 +49,11 @@ X = np.column_stack((ElectronAvgSpeed[:,i], ElectronNumDensity[:,i], ElectronVel
 
 X_dot = np.column_stack((ElectronAvgSpeed_dot[:,i], ElectronNumDensity_dot[:,i], ElectronVelX_dot[:,i], 
               ElectronVelY_dot[:,i], ElectronVelZ_dot[:,i], IonAvgSpeed_dot[:,i], 
-              NeuAvgSpeed-X_dot[:,i], NeuNumDensity_dot[:,i], PlasmaPotential_dot[:,i]))
+              NeuAvgSpeed_X_dot[:,i], NeuNumDensity_dot[:,i], PlasmaPotential_dot[:,i]))
 
-no_cells = [len(Ce[0]), len(Ci[0]), len(Cn[0]), len(N_rho[0]), len(E_rho[0]), len(P_dot[0]), len(U_ex[0]), len(U_ey[0]), len(U_ez[0]), len(Ui_x[0])]
-print(no_cells)
-
-example_cell = [Ce_norm[0,0], Ci_norm[0,0], Cn_norm[0,0], N_rho_norm[0,0], E_rho_norm[0,0], P_norm[0,0], U_ex_norm[0,0], U_ey_norm[0,0], U_ez_norm[0,0], Ui_x_norm[0,0]]
-print(example_cell)
 
 # DEFINE TRAINING & TEST DATASETS
-
-train = range(0, int(len(t)*0.85))
+train = range(0, int(len(SimTime)*0.85))
 test = [j for j in np.arange(len(t)) if j not in train]
 X_train = X[train, :]
 X_test = X[test, :]
@@ -75,7 +63,6 @@ t_train = t[train]
 t_test = t[test]
 
 # CONSTRUCT FEATURE LIBRARY
-
 library_functions = [
     lambda X: X,
 ]
@@ -95,9 +82,6 @@ pde_lib = ps.PDELibrary(
 )
 
 # OPTIMIZER FOR SPARSE REGRESSION
-
-print(X.shape)
-
 print("STLSQ model: ")
 optimizer = ps.STLSQ(threshold=0.1, normalize_columns=True)
 model = ps.SINDy(feature_library=pde_lib, optimizer=optimizer)
