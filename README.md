@@ -1,10 +1,5 @@
-# PySINDY
+## Data-driven Modelling of Turbulent Plasma Dynamics
 
-## Data-driven Machine Learning methods for modelling highly nonlinear plasma physics
+This work was conducted as a Undergraduate Research Opporutnity Project under the supervision of Dr A. Knoll, Head of the Imperial College London Plasma Propulsion Laboratory (2023).
 
-Undergraduate Research Opporutnity Project at Imperial College London using the Sparse Identificaiton for Nonlinear Dynamics (SINDY) algorithm for evaluating PIC plasma physics
-
-### Rohin Nayar, Supervisor Dr Aaron Knoll Imperial College London Plasma Propulsion Laboratory (2023)  
-
-The focus for this research project is to investigate and explore the use of machine learning methods, application of PySINDY to model turbulent plasma dynamics using PIC simualation data.
-
+The focus for this research project was to use data-driven model discovery methods to provide solutions to plasma turbulence, specically using the SINDy algorithm. 
