@@ -1,16 +1,15 @@
-"""Turbulece_Modelling.py: Turbulen Plasma Physics modelling using pySINDY modelling"""
+"""Turbulece_Modelling.py: Turbulent Plasma Physics Modelling using PySINDY"""
 
 __author__ = "Rohin Nayar"
 __copyright__ = "UROP Imperial Plasma Physics Laboratory"
 __credits__ = ["Rohin Nayar", "Aaron Knoll"]
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 __license__ = "MIT"
 __email__ = "rohin.nayar@imperial.ac.uk"
 __status__ = "Prototype"
 
 import matplotlib.pyplot as plt
 import numpy as np
-
 from scipy.io import loadmat
 from sklearn.metrics import mean_squared_error
 from scipy.integrate import solve_ivp
@@ -22,7 +21,7 @@ import os
 ElectronAvgSpeed = Data_Processing.electronAvgSpeed
 ElectronNumDensity =  Data_Processing.electronNumDensity
 ElectronVelX = Data_Processing.electronVelocityX
-ElectornVelY = Data_Processing.electronVelocityY
+ElectronVelY = Data_Processing.electronVelocityY
 ElectronVelZ = Data_Processing.electronVelocityZ
 IonAvgSpeed = Data_Processing.ionAvgSpeed
 NeuAvgSpeed = Data_Processing.neutralAvgSpeed
@@ -49,7 +48,7 @@ X = np.column_stack((ElectronAvgSpeed[:,i], ElectronNumDensity[:,i], ElectronVel
 
 X_dot = np.column_stack((ElectronAvgSpeed_dot[:,i], ElectronNumDensity_dot[:,i], ElectronVelX_dot[:,i], 
               ElectronVelY_dot[:,i], ElectronVelZ_dot[:,i], IonAvgSpeed_dot[:,i], 
-              NeuAvgSpeed_X_dot[:,i], NeuNumDensity_dot[:,i], PlasmaPotential_dot[:,i]))
+              NeuAvgSpeed_dot[:,i], NeuNumDensity_dot[:,i], PlasmaPotential_dot[:,i]))
 
 
 # DEFINE TRAINING & TEST DATASETS
@@ -58,7 +57,7 @@ test = [j for j in np.arange(len(t)) if j not in train]
 X_train = X[train, :]
 X_test = X[test, :]
 X_dot_train = X_dot[train, :]
-X_dot_test = X_dot[test, :]
+X_dot_test = X_dot[test, :]  
 t_train = t[train]
 t_test = t[test]
 
